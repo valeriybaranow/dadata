@@ -1,14 +1,8 @@
-# Using Alpine Linux Instead of Debian
+# Образ на основе Alpine Linux
 
-By default, Symfony Docker uses Debian-based FrankenPHP Docker images.
-This is the recommended solution.
-
-Alternatively, it's possible to use Alpine-based images, which are smaller but
-are known to be slower, and have several known issues.
-
-To switch to Alpine-based images, apply the following changes to the `Dockerfile`:
-
-<!-- markdownlint-disable MD010 -->
+Проект использует Debian. Для отдельного эксперимента с Alpine замените
+базовый образ в Dockerfile и проверьте все системные зависимости.
+Пакеты Debian и команды apt нельзя переносить в Alpine без изменений.
 
 ```diff
 -FROM dunglas/frankenphp:1-php8.5 AS frankenphp_upstream
@@ -58,4 +52,7 @@ To switch to Alpine-based images, apply the following changes to the `Dockerfile
 +COPY --from=frankenphp_prod_builder /usr/share/misc/magic.mgc /usr/share/misc/magic.mgc
 ```
 
-<!-- markdownlint-enable MD010 -->
+Соберите образ заново и проверьте список расширений командой
+`docker compose run --rm php php -m`. Для проекта нужен pdo_pgsql.
+
+[Сборка проекта](setup.md) · [Полная исходная инструкция Symfony Docker](https://github.com/valeriybaranow/dadata/blob/89dbf2c13eb66638487687256d26a70e11b30056/docs/alpine.md)

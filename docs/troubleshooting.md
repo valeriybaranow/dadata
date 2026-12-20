@@ -1,53 +1,30 @@
-# Troubleshooting
+# Диагностика Docker
 
-## Editing Permissions on Linux
+## Права на файлы в Linux
 
-If you work on Linux and cannot edit some of the project files right after
-the first installation, you can run the following command
-to set yourself as owner of the project files that were created by the Docker container:
+Если контейнер создал файлы от другого пользователя, проверьте владельца
+и текущий каталог. Следующая команда меняет владельца всего дерева проекта.
+Применяйте её только если все файлы должны принадлежать текущему пользователю.
 
 ```console
 docker compose run --rm php chown -R $(id -u):$(id -g) .
 ```
 
-## TLS/HTTPS Issues
+## Соединение и сертификаты
 
-See the [TLS section](tls.md) for more details.
+Проверьте [TLS](tls.md), вывод docker compose ps и журналы php и database.
+Убедитесь, что используются те же файлы окружения, что и при запуске.
 
-## Production Issues
+## Разные образы для разработки и сервера
 
-### How To Properly Build Fresh Images for Production Use
-
-Remember that, by default, if you run `docker compose up --wait`,
-only the files `compose.yaml` and `compose.override.yaml` will be used.
-See ["How Compose works"](https://docs.docker.com/compose/intro/compose-application-model)
-and ["Merge Compose files"](https://docs.docker.com/compose/how-tos/multiple-compose-files/merge).
-
-If you need to build images for production environment, you have to use the following
-command:
+Обычный запуск использует compose.override.yaml. Для серверного образа
+явно выберите compose.prod.yaml.
 
 ```console
 docker compose -f compose.yaml -f compose.prod.yaml build --pull --no-cache
 ```
 
-### Building Dev and Prod Images
+При переключении окружений проверьте имена и теги образов. Для локального
+запуска следуйте журналу сборки.
 
-Dev and prod images use distinct image names (`app-php-dev` and `app-php-prod`),
-so they won't conflict with each other.
-
-To build and start the dev image:
-
-```console
-docker compose up --wait
-```
-
-To build and start the prod image:
-
-```console
-docker compose -f compose.yaml -f compose.prod.yaml build --pull --no-cache
-docker compose -f compose.yaml -f compose.prod.yaml up --wait
-```
-
-> [!WARNING]
->
-> The order of `-f` arguments matters.
+[Сборка проекта](setup.md) · [Полная исходная инструкция Symfony Docker](https://github.com/valeriybaranow/dadata/blob/89dbf2c13eb66638487687256d26a70e11b30056/docs/troubleshooting.md)

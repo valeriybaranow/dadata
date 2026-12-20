@@ -1,41 +1,31 @@
-# Installing on an Existing Project
+# Подключение Docker к существующему приложению
 
-It's also possible to use Symfony Docker with existing projects!
-
-First, [download this skeleton](https://github.com/dunglas/symfony-docker).
-
-If you cloned the Git repository, be sure to not copy the `.git` directory
-to prevent conflicts with the `.git` directory already in your existing project.
-
-You can copy the contents of the repository using Git and tar.
-This will not contain `.git` or any uncommitted changes.
+Работайте в отдельной ветке с сохранёнными изменениями. Из каталога
+шаблона экспортируйте его в каталог приложения, проверив возможные совпадения файлов.
 
 ```console
-git archive --format=tar HEAD | tar -xC my-existing-project/
+git archive --format=tar HEAD | tar -xC ../my-existing-project/
 ```
 
-If you downloaded the skeleton as a ZIP you can just copy the extracted files:
+Другой вариант копирования из родительского каталога затрагивает скрытые
+файлы. Исключите .git и локальные настройки перед копированием.
 
 ```console
 cp -Rp symfony-docker/. my-existing-project/
 ```
 
-Enable the Docker support of Symfony Flex:
+В каталоге приложения разрешите рецепты Docker.
 
 ```console
 composer config --json extra.symfony.docker 'true'
 ```
 
-The [worker mode of FrankenPHP](https://frankenphp.dev/docs/worker/) is enabled by default.
-To use it with Symfony ≤ 7.3, install the FrankenPHP runtime:
+Для Symfony до 7.4 в исходном шаблоне дополнительно подключали адаптер
+и меняли секцию worker в frankenphp/Caddyfile.
 
 ```console
 composer require runtime/frankenphp-symfony
 ```
-
-Then update worker configuration:
-
-<!-- markdownlint-disable MD010 -->
 
 ```diff
  worker {
@@ -45,37 +35,26 @@ Then update worker configuration:
  }
 ```
 
-<!-- markdownlint-enable MD010 -->
-
-> [!TIP]
->
-> You can disable worker mode by removing the `worker` directive from the `frankenphp`
-> global option in your `Caddyfile`.
-
-Re-execute the recipes to update the Docker-related files according to
-the packages you use:
+При повторной установке рецептов возможна перезапись локальных настроек.
+Только в отдельной копии с сохранённым symfony.lock проверьте изменения.
 
 ```console
 rm symfony.lock
 composer recipes:install --force --verbose
 ```
 
-Double-check the changes, revert the changes that you don't want to keep:
-
 ```console
 git diff
 ```
 
-Build the Docker images:
+Соберите и запустите окружение.
 
 ```console
 docker compose build --pull --no-cache
 ```
 
-Start the project!
-
 ```console
 docker compose up --wait
 ```
 
-Browse `https://localhost`, your Docker configuration is ready!
+[Сборка проекта](setup.md) · [Полная исходная инструкция Symfony Docker](https://github.com/valeriybaranow/dadata/blob/89dbf2c13eb66638487687256d26a70e11b30056/docs/existing-project.md)

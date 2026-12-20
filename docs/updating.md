@@ -1,19 +1,23 @@
-# Updating Your Project
+# Обновление шаблона
 
-To import the changes made to the _Symfony Docker_ template into your project,
-we recommend using [_template-sync_](https://github.com/coopTilleuls/template-sync):
+Сохраните текущие изменения и создайте отдельную ветку. Проверьте исходный
+код [template-sync](https://github.com/coopTilleuls/template-sync) перед запуском.
 
-1. Run the script to synchronize your project with the latest version of the skeleton:
+```bash
+git switch -c update-symfony-docker
+curl -fsSL https://raw.githubusercontent.com/coopTilleuls/template-sync/main/template-sync.sh -o /tmp/template-sync.sh
+less /tmp/template-sync.sh
+```
 
-   <!-- markdownlint-disable MD013 -->
+После проверки выполните в корне проекта
 
-   ```console
-   curl -sSL https://raw.githubusercontent.com/coopTilleuls/template-sync/main/template-sync.sh | sh -s -- https://github.com/dunglas/symfony-docker
-   ```
+```bash
+sh /tmp/template-sync.sh https://github.com/dunglas/symfony-docker
+git status
+```
 
-   <!-- markdownlint-enable MD013 -->
+Если перенос остановился на конфликте, разрешите его, добавьте исправленные
+файлы через git add и выполните git cherry-pick --continue. Проверьте,
+что сохранились настройки PostgreSQL и русская документация.
 
-2. Resolve conflicts, if any
-3. Run `git cherry-pick --continue`
-
-For more advanced options, refer to [the documentation of _template sync_](https://github.com/coopTilleuls/template-sync#template-sync).
+[Сборка проекта](setup.md) · [Полная исходная инструкция Symfony Docker](https://github.com/valeriybaranow/dadata/blob/89dbf2c13eb66638487687256d26a70e11b30056/docs/updating.md)

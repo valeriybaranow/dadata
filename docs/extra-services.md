@@ -1,25 +1,21 @@
-# Support for Extra Services
+# Сервисы через Symfony Flex
 
-Symfony Docker is extensible.
-When you install a compatible Composer package using Symfony Flex,
-the recipe will automatically modify the `Dockerfile` and `compose.yaml` files
-to fulfill the requirements of this package.
+В шаблоне Flex может обновлять Dockerfile и compose.yaml при установке пакета.
+Устанавливайте зависимости в контейнере разработки.
 
-The currently supported packages are:
+```bash
+docker compose exec php composer require symfony/orm-pack
+git diff -- Dockerfile compose.yaml compose.override.yaml
+```
 
-- `symfony/orm-pack`: install a PostgreSQL service
-- `symfony/mercure-bundle`: use the Mercure.rocks module shipped with Caddy
-- `symfony/panther`: install Chromium and its drivers
-- `symfony/mailer`: install a Mailpit service
-- `blackfireio/blackfire-symfony-meta`: install a Blackfire service
+В нашем проекте этот шаг уже выполнен. После изменения Dockerfile пересоберите
+образ по [журналу](setup.md).
 
-> [!NOTE]
->
-> If a recipe modifies the Dockerfile, the container needs to be rebuilt.
+| Пакет | Назначение в шаблоне |
+|---|---|
+| symfony/orm-pack | Doctrine и PostgreSQL |
+| symfony/mercure-bundle | Публикация событий через модуль Caddy |
+| symfony/panther | Браузерные тесты |
+| blackfireio/blackfire-symfony-meta | Профилирование |
 
-<!-- -->
-
-> [!WARNING]
->
-> We recommend that you use the `composer require` command inside the container
-> in development mode so that recipes can be applied correctly.
+[Сборка проекта](setup.md) · [Полная исходная инструкция Symfony Docker](https://github.com/valeriybaranow/dadata/blob/89dbf2c13eb66638487687256d26a70e11b30056/docs/extra-services.md)
