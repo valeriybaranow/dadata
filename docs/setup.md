@@ -153,3 +153,14 @@ git check-ignore -v .env.local .idea/
 docker compose --env-file .env --env-file .env.local config --quiet
 git diff --cached --check
 ```
+
+## Шаг 5. Проблемы и способы проверки
+
+Собрали [риски продукта](risks.md) и связали их с этапами разработки.
+Изменений в окружении нет. Проверка из корня проекта должна вывести десять
+заголовков и ссылки из четырёх документов.
+
+```bash
+grep '^### ' docs/risks.md
+grep -F 'risks.md' README.md AGENTS.md docs/product.md docs/roadmap.md
+```
