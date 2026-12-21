@@ -432,3 +432,23 @@ PY
 FrankenPHP, Symfony, YAML и ссылок прошли. Получили 1 и ожидаемый HTTP 404
 для удалённого маршрута. Проверка curl пропускает доверие к локальному
 сертификату. Полный CI и сборку prod не запускали.
+
+## Шаг 14. План практики CI/CD
+
+Из корня проекта в Bash проверили git status -sb и git diff --check.
+Зафиксировали конфигурацию шага 13 отдельно от учебных материалов.
+
+```bash
+git add -- .github/workflows/ci.yaml compose.override.yaml compose.prod.yaml compose.yaml frankenphp/Caddyfile
+git commit -m "Убрать Mercure, Vulcain и HTTP/3 из шаблона и проверять Symfony и PostgreSQL в CI"
+```
+
+Получили 80d118c. Вручную дополнили docs/plan.md, docs/learning.md и
+docs/roadmap.md. Установок нет. Проверки ветки, Runner и CD запланированы.
+Проверка git diff --check прошла. Для фиксации и отправки из main:
+
+```bash
+git add -- docs/plan.md docs/learning.md docs/roadmap.md docs/setup.md
+git commit -m "Добавить в план практику CI/CD, разбор сбоев и настройку Runner для Gitea Actions"
+git push origin main
+```
