@@ -2,8 +2,13 @@
 
 Учебно-продуктовый проект на Symfony 8.2, PHP 8.5 и PostgreSQL 16. Цель проекта —
 дать приложениям поиск по своим зданиям без загрузки полного государственного
-адресного реестра (ГАР). Клиент хранит связи с заявками, договорами и другими
-бизнес-объектами у себя.
+адресного реестра (ГАР). Клиент хранит заявки и GUID зданий у себя. Планируем SDK,
+который строит локальный адресный индекс в базе клиента и обновляет его через
+пакетный API. Поиск по своим данным работает локально. Постоянных коллекций
+клиента на сервере не предусматриваем.
+
+Учебный путь включает очереди, мониторинг, CI/CD, балансировку нескольких
+экземпляров и Kubernetes на отдельном стенде. См. [этапы разработки](docs/roadmap.md).
 
 Сейчас подготовлен каркас на основе [Symfony Docker](https://github.com/dunglas/symfony-docker)
 с FrankenPHP, Caddy и Doctrine. Адресного API пока нет.
@@ -14,14 +19,19 @@
 | Понять сценарии, ограничения и варианты архитектуры | [Описание продукта](docs/product.md) |
 | Проверить риски и открытые вопросы | [Проблемы и способы проверки](docs/risks.md) |
 | Изучить Symfony и сопутствующие технологии на практике | [Учебный справочник](docs/learning.md) |
+| Сроки, порядок и прогресс | [План занятий](docs/plan.md) |
+| Материалы и первое занятие | [Учебная библиотека](docs/study/README.md) |
 | Выбрать следующий этап и проверить его результат | [Дорожная карта](docs/roadmap.md) |
 | Продолжить работу в новом диалоге | [Правила проекта](AGENTS.md) |
+
+Для фронтенда выбран Vue.js. Требования к поиску и работе с заявками
+описаны в [разделе об интерфейсе](docs/product.md#интерфейс-на-vuejs).
 
 ## Справка по исходному шаблону
 
 Дополнительные варианты конфигурации не входят в обязательную сборку.
 
-- [Параметры](docs/options.md), [дополнительные сервисы](docs/extra-services.md), [обновление шаблона](docs/updating.md).
-- [Существующее приложение](docs/existing-project.md), [Alpine](docs/alpine.md), [MySQL](docs/mysql.md).
-- [Агенты разработки](docs/agents.md), [Makefile](docs/makefile.md), [Xdebug](docs/xdebug.md).
-- [Сертификаты](docs/tls.md), [диагностика](docs/troubleshooting.md), [развёртывание](docs/production.md).
+- [Параметры](docs/symfony-docker/options.md), [дополнительные сервисы](docs/symfony-docker/extra-services.md), [обновление шаблона](docs/symfony-docker/updating.md).
+- [Существующее приложение](docs/symfony-docker/existing-project.md), [Alpine](docs/symfony-docker/alpine.md), [MySQL](docs/symfony-docker/mysql.md).
+- [Агенты разработки](docs/symfony-docker/agents.md), [Makefile](docs/symfony-docker/makefile.md), [Xdebug](docs/symfony-docker/xdebug.md).
+- [Сертификаты](docs/symfony-docker/tls.md), [диагностика](docs/symfony-docker/troubleshooting.md), [развёртывание](docs/symfony-docker/production.md).

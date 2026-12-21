@@ -164,3 +164,271 @@ git diff --cached --check
 grep '^### ' docs/risks.md
 grep -F 'risks.md' README.md AGENTS.md docs/product.md docs/roadmap.md
 ```
+
+## Шаг 6. Выбор Vue.js для фронтенда
+
+Зафиксировали требования к интерфейсу и добавили практику в программу обучения.
+На этом шаге зависимости не устанавливались. Проверка из корня проекта должна
+вывести имена пяти файлов.
+
+```bash
+grep -lF 'Vue.js' README.md AGENTS.md docs/{product,learning,roadmap}.md
+```
+
+## Шаг 7. Оценка поиска без хранения коллекций
+
+Из корня проекта в Bash запустили Python 3 со стандартной библиотекой.
+Установок и ручных ответов не было. Изменён только журнал.
+Проверили размер компактного JSON без сжатия и позицию десятого доступного
+дома при случайном распределении доступных домов среди 10 000 кандидатов.
+
+```bash
+python3 - <<'PY'
+import random,statistics,json,uuid
+r=random.Random(42)
+for n in [10000,100000,500000]:
+ print(n,len(json.dumps([str(uuid.UUID(int=i)) for i in range(n)],separators=(',',':'))))
+for count in [5000,1000,100,10]:
+ a=sorted(sorted(r.sample(range(1,10001),count))[9] for _ in range(500))
+ print(count,statistics.median(a),a[474])
+PY
+```
+
+Ожидали линейный рост размера и более глубокий просмотр при редких совпадениях.
+Получили 390001, 3900001 и 19500001 байт. Медианы позиции десятого дома
+равны 19, 94, 954,5 и 9325,5. Это модель, скорость API и БД не измеряли.
+На этапе 2 сравнить локальный поиск и временную коллекцию на сценарии пилота.
+
+## Шаг 8. Локальный индекс и план разработки
+
+Из корня проекта в Bash проверили состояние через `git status --short`.
+Сохранили незавершённые изменения. Вручную обновили README.md, AGENTS.md,
+docs/product.md и docs/roadmap.md. Клиенту не придётся вести состав серверных
+коллекций. В docs/learning.md и docs/risks.md добавили учебные эксперименты,
+проверки сбоев и изоляции. Ранние записи журнала описывают прежний план.
+
+Установок и ручных ответов не было. Проверка документации с Python 3.14.4
+и Git из корня проекта. Ожидали последовательные номера и существующие файлы.
+
+```bash
+git diff --check
+python3 - <<'PY'
+import re
+from pathlib import Path
+s = Path('docs/roadmap.md').read_text()
+assert list(map(int, re.findall(r'^\| (\d+) \|', s, re.M))) == list(range(1, 16))
+for name in 'README.md AGENTS.md docs/product.md docs/roadmap.md docs/learning.md docs/risks.md'.split():
+    p = Path(name)
+    for link in re.findall(r'\]\(([^)#]+)', p.read_text()):
+        if '://' not in link:
+            assert (p.parent / link).is_file(), link
+print('Проверено 15 этапов и локальные пути')
+PY
+```
+
+Проверка прошла. Все 15 этапов идут по порядку, локальные пути существуют,
+Git не выявил ошибок пробелов. Код и инфраструктуру не запускали.
+
+## Шаг 9. План и учебная библиотека
+
+21.12.2026, корень проекта, Bash, curl, Python 3 и GNU sha256sum. Проверили
+`git status --short`. Вручную добавили docs/plan.md, docs/study/README.md,
+docs/study/01-connection.md и docs/study/fetch.sh. Обновили AGENTS.md, README.md,
+docs/learning.md и docs/roadmap.md. Установок и интерактивных настроек не было.
+
+При пробе `curl -fsSL https://raw.githubusercontent.com/symfony/symfony-docs/8.2/page_creation.rst -o /tmp/dadata-page.rst`
+в песочнице не разрешилось имя хоста. Повтор с доступом к сети успешен.
+Первый запуск загрузчика получил 404 для LICENSE. Проверили список файлов через
+`curl -fsSL 'https://api.github.com/repos/symfony/symfony-docs/contents/?ref=8.2'`.
+Исправили имя на LICENSE.md. Для повторной загрузки и проверки из корня проекта
+выполнены команды ниже. Для чтения готовой копии загрузка не нужна.
+
+```bash
+bash docs/study/fetch.sh
+(cd docs/study/symfony && sha256sum -c SHA256SUMS)
+git diff --check
+python3 - <<'PY'
+from pathlib import Path
+import re
+rows = re.findall(r'^\| (\d+) .*?\| (\d+)\+(\d+) \|', Path('docs/plan.md').read_text(), re.M)
+assert [int(r[0]) for r in rows] == list(range(1,16))
+for n, target in [(4,(54,26)), (9,(190,80)), (15,(350,150))]:
+    assert tuple(sum(int(r[i]) for r in rows[:n]) for i in (1,2)) == target
+for p in map(Path, 'README.md docs/plan.md docs/learning.md docs/roadmap.md docs/study/README.md docs/study/01-connection.md'.split()):
+    for link in re.findall(r'\]\(([^)#]+)', p.read_text()):
+        if '://' not in link:
+            assert (p.parent / link).is_file(), link
+PY
+```
+
+Проверены девять глав и лицензия, локальные пути, 15 этапов и суммы по трём
+рубежам. Все проверки прошли. Занятие и запуск приложения ещё впереди.
+
+## Шаг 10. Оценка первого пилота и минимальной платной версии
+
+21.12.2026. Из корня проекта в Bash проверили `git status --short`.
+В docs/plan.md выделили части этапов 10–15 для первого платного подключения
+в одном регионе. Уточнили порядок в docs/roadmap.md. Установок и ручных
+ответов нет. Проверка расчёта в Python 3, часы пока плановые.
+
+```bash
+python3 - <<'PY'
+from pathlib import Path
+import re
+s = Path('docs/plan.md').read_text()
+rows = {i:(int(a),int(b)) for i,a,b in re.findall(r'^\| (П?\d+) \|.*? (\d+)\+(\d+) \|', s, re.M)}
+def total(keys):
+    return tuple(sum(rows[k][j] for k in keys) for j in (0,1))
+base = list(map(str,range(1,16)))
+paid = ['П'+str(i) for i in range(1,7)]
+for i,k in enumerate(paid,10):
+    assert all(x<=y for x,y in zip(rows[k], rows[str(i)]))
+for keys,expected in [(base[:9],(190,80)),(base[:9]+paid,(254,106)),(base,(350,150))]:
+    assert total(keys)==expected
+    print(sum(expected),sum(expected)*13//10)
+PY
+git diff --check
+```
+
+Расчёт совпал с планом. Пилот 270/351 ч, платная версия 360/468 ч,
+полная программа 500/650 ч без резерва и с ним. Проверка Git прошла.
+
+## Шаг 11. Аудит перед прототипом
+
+21.12.2026. Корень проекта, Bash. Установок и ручных ответов нет.
+Сверили composer.json, composer.lock, symfony.lock, Dockerfile, Compose,
+frankenphp/Caddyfile и .github/workflows/ci.yaml. Доступ к Docker из песочницы
+был закрыт. Повторили диагностику с разрешённым доступом к сокету.
+
+```bash
+dc() { docker compose --env-file .env --env-file .env.local "$@"; }
+dc ps --format '{{.Service}} {{.State}} {{.Health}}'
+dc exec -T php php -v
+dc exec -T php composer show --direct
+dc exec -T php php bin/console debug:router
+dc exec -T php php bin/console dbal:run-sql 'SHOW server_version'
+dc exec -T php php bin/console dbal:run-sql 'SELECT 1'
+dc ps -a --format '{{.Service}} {{.Image}} {{.State}} {{.Health}} {{.ExitCode}}'
+dc exec -T php composer validate --no-check-publish
+dc exec -T php php -m | grep -Ei 'pdo|pgsql|intl|zip|redis'
+```
+
+Ожидали 1. Оба запроса вернули SQLSTATE[08006], имя database не разрешалось.
+Контейнер postgres:16-alpine остановлен с кодом 0. Для этого случая запустили
+существующий контейнер. Том не пересоздавали.
+
+```bash
+dc start database
+dc exec -T php php bin/console dbal:run-sql "SELECT 1 AS ok, current_setting('server_version') AS version"
+dc ps -a --format '{{.Service}} {{.State}} {{.Health}}'
+dc exec -T php php bin/console lint:container
+python3 - <<'PY'
+import json
+def versions(path):
+    return {p['name']: p['version'] for p in json.load(open(path))['packages']}
+a = versions('composer.lock')
+print(len(a), a == versions('vendor/composer/installed.json'))
+PY
+dc ps -a --format '{{.Service}} {{.State}} {{.Health}}'
+dc exec -T php php bin/console dbal:run-sql 'SELECT 1'
+dc exec -T php php bin/console lint:yaml config/
+dc exec -T php php bin/console dbal:run-sql "SELECT count(*) AS tables FROM information_schema.tables WHERE table_schema='public'"
+```
+
+Получили 1, PostgreSQL 16.16, оба сервиса healthy. PHP 8.5.14, Xdebug 3.5.3,
+FrameworkBundle 8.2.2, ORM 3.8.0, DBAL 4.6.0. Версии 48 пакетов совпали.
+Проверки Composer, контейнера Symfony и восьми YAML прошли. В public нет таблиц,
+есть только маршрут _preview_error. Mercure и Vulcain оставлены до отдельного
+решения по очистке шаблона. Обновлены журнал, план и справочник.
+
+## Шаг 12. Уровень учебных материалов
+
+21.12.2026. Из корня проекта в Bash после git status --short уточнили AGENTS.md,
+docs/plan.md, docs/learning.md и docs/study/README.md. Добавили senior.md и
+vue.md в docs/study. Вводные материалы Symfony оставили для справки.
+Путь components/dependency_injection/compilation.rst вернул 404. Проверили
+дерево ветки и добавили реальные пути в docs/study/fetch.sh. Установок не было.
+
+```bash
+curl -fsSL 'https://api.github.com/repos/symfony/symfony-docs/git/trees/8.2?recursive=1' | python3 -c 'import json,sys; print([x["path"] for x in json.load(sys.stdin)["tree"] if "compil" in x["path"] or "http_kernel" in x["path"]][:20])'
+(
+cd docs/study/symfony
+curl -fsSL https://raw.githubusercontent.com/symfony/symfony-docs/8.2/service_container/compiler_passes.rst -o compiler_passes.rst
+curl -fsSL https://raw.githubusercontent.com/symfony/symfony-docs/8.2/components/http_kernel.rst -o http_kernel.rst
+sha256sum -c SHA256SUMS && sha256sum LICENSE.md *.rst > SHA256SUMS
+)
+bash -n docs/study/fetch.sh
+(cd docs/study/symfony && sha256sum -c SHA256SUMS)
+git diff --check
+python3 - <<'PY'
+from pathlib import Path
+import re, subprocess
+for p in Path('docs/study').glob('*.md'):
+    s=p.read_text()
+    for link in re.findall(r'\]\(([^)#]+)', s):
+        if '://' not in link:
+            assert (p.parent / link).is_file(), link
+    for js in re.findall(r'<script setup>\n(.*?)</script>|```js\n(.*?)```',s,re.S):
+        subprocess.run(['node','--input-type=module','--check'], input=''.join(js),text=True,check=True)
+PY
+```
+
+Проверены 11 глав, лицензия, синтаксис загрузчика, локальные пути и синтаксис
+JavaScript в Node.js 24.22.1. Сборку Vue и опыты на стенде не проводили.
+
+## Шаг 13. Очистка шаблона
+
+21.12.2026. Из корня проекта в Bash проверили git status --short. На стенде
+из шага 11 использовали существующий образ и vendor. Установок и ручных
+ответов не было. Справку шаблона отделили от документов проекта.
+
+```bash
+mkdir -p docs/symfony-docker
+mv docs/{agents,alpine,existing-project,extra-services,makefile,mysql,options,production,tls,troubleshooting,updating,xdebug}.md docs/digitalocean-*.png docs/symfony-docker/
+```
+
+Обновили README.md, ссылки и примеры справки. Из compose.yaml,
+compose.override.yaml и compose.prod.yaml убрали настройки Mercure и публикацию
+UDP. В frankenphp/Caddyfile убрали обработчики Mercure и Vulcain, оставили h1
+и h2. В .github/workflows/ci.yaml заменили запрос к Mercure проверками
+контейнера Symfony и подключения DBAL. Проверили конфигурацию.
+
+```bash
+dc() { docker compose --env-file .env --env-file .env.local "$@"; }
+dc config --quiet
+dc -f compose.yaml -f compose.prod.yaml config --quiet
+dc exec -T php frankenphp validate --config /app/frankenphp/Caddyfile --adapter caddyfile
+```
+
+Первые две команды прошли. FrankenPHP сообщил no Mercure hub configured.
+Убрали hot_reload из compose.override.yaml. Для проверки до пересоздания
+переопределили оставшуюся в старом контейнере переменную. Команды применения
+рассчитаны на уже собранный стенд с установленными зависимостями.
+
+```bash
+dc config --quiet
+dc -f compose.yaml -f compose.prod.yaml config --quiet
+dc exec -T -e FRANKENPHP_SITE_CONFIG= php frankenphp validate --config /app/frankenphp/Caddyfile --adapter caddyfile
+test -s vendor/autoload.php
+dc up -d --wait --no-deps --no-build --pull never php
+dc ps --format '{{.Service}} {{.Health}} {{.Ports}}'
+dc exec -T php php bin/console lint:container
+dc exec -T php php bin/console dbal:run-sql 'SELECT 1'
+dc exec -T php php bin/console lint:yaml .github/workflows/ci.yaml
+port=$(dc port php 443 | head -1)
+curl -ksS -o /dev/null -w 'HTTPS %{http_code}\n' "https://localhost:${port##*:}/.well-known/mercure"
+git diff --check
+python3 - <<'PY'
+from pathlib import Path
+import re
+for p in [Path('README.md'),*Path('docs').rglob('*.md')]:
+    for link in re.findall(r'\]\(([^)#]+)',p.read_text()):
+        if '://' not in link:
+            assert (p.parent/link).exists(), link
+PY
+```
+
+Оба контейнера healthy. У PHP опубликованы только TCP 80 и 443. Проверки
+FrankenPHP, Symfony, YAML и ссылок прошли. Получили 1 и ожидаемый HTTP 404
+для удалённого маршрута. Проверка curl пропускает доверие к локальному
+сертификату. Полный CI и сборку prod не запускали.

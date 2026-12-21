@@ -34,15 +34,14 @@ docker compose cp php:/data/caddy/pki/authorities/local/root.crt %TEMP%/root.crt
 
 ## Локальный HTTP
 
-Для проверки без TLS согласуйте адреса приложения и Mercure.
+Для проверки без TLS задайте адрес приложения.
 
 ```console
 SERVER_NAME=http://localhost \
 DEFAULT_URI=http://localhost \
-CADDY_MERCURE_PUBLIC_URL=http://localhost/.well-known/mercure \
 docker compose up --wait
 ```
 
 Откройте http://localhost.
 
-[Сборка проекта](setup.md) · [Полная исходная инструкция Symfony Docker](https://github.com/valeriybaranow/dadata/blob/89dbf2c13eb66638487687256d26a70e11b30056/docs/tls.md)
+[Сборка проекта](../setup.md) · [Полная исходная инструкция Symfony Docker](https://github.com/valeriybaranow/dadata/blob/89dbf2c13eb66638487687256d26a70e11b30056/docs/tls.md)

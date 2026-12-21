@@ -1,6 +1,6 @@
 # Агенты разработки в Dev Container
 
-Правила работы над продуктом находятся в [AGENTS.md](../AGENTS.md).
+Правила работы над продуктом находятся в [AGENTS.md](../../AGENTS.md).
 Здесь приведены варианты настройки среды исходного шаблона.
 
 Нужны Docker и редактор с поддержкой Dev Containers. Измените
@@ -94,4 +94,4 @@ symfony-lsp check --format=json src/ templates/
 postStartCommand и права скрипта. Без VS Code используйте терминал
 редактора с поддержкой Dev Containers.
 
-[Сборка проекта](setup.md) · [Полная исходная инструкция Symfony Docker](https://github.com/valeriybaranow/dadata/blob/89dbf2c13eb66638487687256d26a70e11b30056/docs/agents.md)
+[Сборка проекта](../setup.md) · [Полная исходная инструкция Symfony Docker](https://github.com/valeriybaranow/dadata/blob/89dbf2c13eb66638487687256d26a70e11b30056/docs/agents.md)

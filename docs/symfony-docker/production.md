@@ -1,7 +1,7 @@
 # Развёртывание на сервере
 
 Это пример исходного шаблона для одного узла. Готовность адресного сервиса
-к эксплуатации проверяется по [дорожной карте](roadmap.md).
+к эксплуатации проверяется по [дорожной карте](../roadmap.md).
 
 Подготовьте сервер с Docker и Compose. Используйте учётную запись для
 развёртывания. Направьте запись A домена на публичный IPv4 сервера.
@@ -18,7 +18,7 @@ git clone https://github.com/valeriybaranow/dadata.git
 cd dadata
 ```
 
-Задайте в окружении SERVER_NAME, APP_SECRET, CADDY_MERCURE_JWT_SECRET,
+Задайте в окружении SERVER_NAME, APP_SECRET,
 POSTGRES_DB, POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_VERSION и DATABASE_URL.
 Замените демонстрационные значения. Проверьте резервную копию перед миграциями.
 Используйте явный список файлов без compose.override.yaml.
@@ -48,4 +48,4 @@ services:
 Параметр env_file сервиса задаёт окружение контейнера. Для подстановок
 в сам файл Compose передайте --env-file при запуске Compose.
 
-[Сборка проекта](setup.md) · [Полная исходная инструкция Symfony Docker](https://github.com/valeriybaranow/dadata/blob/89dbf2c13eb66638487687256d26a70e11b30056/docs/production.md)
+[Сборка проекта](../setup.md) · [Полная исходная инструкция Symfony Docker](https://github.com/valeriybaranow/dadata/blob/89dbf2c13eb66638487687256d26a70e11b30056/docs/production.md)

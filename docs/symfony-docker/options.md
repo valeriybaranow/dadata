@@ -55,10 +55,10 @@ set STABILITY=dev && docker compose up --wait&set STABILITY=
 
 ## Порты и домен
 
-Если стандартные порты заняты, задайте HTTP, HTTPS и HTTP/3 вместе.
+Если стандартные порты заняты, задайте порты HTTP и HTTPS.
 
 ```console
-HTTP_PORT=8000 HTTPS_PORT=4443 HTTP3_PORT=4443 docker compose up --wait
+HTTP_PORT=8000 HTTPS_PORT=4443 docker compose up --wait
 ```
 
 Пример изменения имени сайта Caddy.
@@ -70,4 +70,4 @@ SERVER_NAME="app.localhost" docker compose up --wait
 В приложении с локальными реквизитами передавайте оба файла окружения,
 как в журнале сборки.
 
-[Сборка проекта](setup.md) · [Полная исходная инструкция Symfony Docker](https://github.com/valeriybaranow/dadata/blob/89dbf2c13eb66638487687256d26a70e11b30056/docs/options.md)
+[Сборка проекта](../setup.md) · [Полная исходная инструкция Symfony Docker](https://github.com/valeriybaranow/dadata/blob/89dbf2c13eb66638487687256d26a70e11b30056/docs/options.md)

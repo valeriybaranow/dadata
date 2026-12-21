@@ -55,4 +55,4 @@
 Соберите образ заново и проверьте список расширений командой
 `docker compose run --rm php php -m`. Для проекта нужен pdo_pgsql.
 
-[Сборка проекта](setup.md) · [Полная исходная инструкция Symfony Docker](https://github.com/valeriybaranow/dadata/blob/89dbf2c13eb66638487687256d26a70e11b30056/docs/alpine.md)
+[Сборка проекта](../setup.md) · [Полная исходная инструкция Symfony Docker](https://github.com/valeriybaranow/dadata/blob/89dbf2c13eb66638487687256d26a70e11b30056/docs/alpine.md)

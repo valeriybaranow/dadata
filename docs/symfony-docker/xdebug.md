@@ -41,4 +41,4 @@ PHP ...
 Если остановки нет, проверьте XDEBUG_MODE, сопоставление путей и доступность
 host.docker.internal из контейнера. После отладки верните исходный режим.
 
-[Сборка проекта](setup.md) · [Полная исходная инструкция Symfony Docker](https://github.com/valeriybaranow/dadata/blob/89dbf2c13eb66638487687256d26a70e11b30056/docs/xdebug.md)
+[Сборка проекта](../setup.md) · [Полная исходная инструкция Symfony Docker](https://github.com/valeriybaranow/dadata/blob/89dbf2c13eb66638487687256d26a70e11b30056/docs/xdebug.md)

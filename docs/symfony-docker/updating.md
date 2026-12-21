@@ -20,4 +20,4 @@ git status
 файлы через git add и выполните git cherry-pick --continue. Проверьте,
 что сохранились настройки PostgreSQL и русская документация.
 
-[Сборка проекта](setup.md) · [Полная исходная инструкция Symfony Docker](https://github.com/valeriybaranow/dadata/blob/89dbf2c13eb66638487687256d26a70e11b30056/docs/updating.md)
+[Сборка проекта](../setup.md) · [Полная исходная инструкция Symfony Docker](https://github.com/valeriybaranow/dadata/blob/89dbf2c13eb66638487687256d26a70e11b30056/docs/updating.md)

@@ -81,4 +81,4 @@ docker compose up --wait
 docker compose exec php bin/console dbal:run-sql -q "SELECT 1" && echo "OK" || echo "Нет подключения"
 ```
 
-[Сборка проекта](setup.md) · [Полная исходная инструкция Symfony Docker](https://github.com/valeriybaranow/dadata/blob/89dbf2c13eb66638487687256d26a70e11b30056/docs/mysql.md)
+[Сборка проекта](../setup.md) · [Полная исходная инструкция Symfony Docker](https://github.com/valeriybaranow/dadata/blob/89dbf2c13eb66638487687256d26a70e11b30056/docs/mysql.md)
