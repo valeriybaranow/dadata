@@ -498,3 +498,16 @@ git diff --check
 ```
 
 Получили OK. Compose 2.40.3 подставил один пароль в оба сервиса.
+
+## 25.12.2026. Расширения PHP и библиотеки
+
+В docs/setup.md уточнили установку по Dockerfile и frankenphp/docker-entrypoint.sh.
+В корне проверили текущий контейнер без переустановки.
+
+```bash
+docker compose --env-file .env --env-file .env.local exec -T php php -m | grep -Ei 'apcu|intl|opcache|zip|pdo_pgsql|xdebug'
+docker compose --env-file .env --env-file .env.local exec -T php composer check-platform-reqs --lock | tail -5
+git diff --check
+```
+
+Все шесть расширений загружены. Composer показал success для PHP 8.5.14.

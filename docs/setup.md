@@ -31,7 +31,15 @@ openssl rand -hex 32
 
 ## Запуск и проверка
 
-При первом запуске Docker соберёт образ, а контейнер PHP установит зависимости.
+PHP и Composer устанавливать на компьютер не нужно. При первом запуске
+понадобится интернет.
+
+1. Docker соберёт образ PHP по [Dockerfile](../Dockerfile). В него входят Composer,
+   расширения APCu, intl, OPcache, zip, pdo_pgsql и Xdebug для разработки.
+2. Если каталог `vendor/` отсутствует или пуст, [скрипт запуска](../frankenphp/docker-entrypoint.sh)
+   выполнит `composer install`. Composer скачает Symfony, Doctrine и остальные
+   библиотеки в `vendor/` по версиям из `composer.lock`.
+
 Для повторного запуска начните с этого шага.
 
 ```bash
@@ -63,7 +71,31 @@ docker compose --env-file .env --env-file .env.local exec -T php php bin/console
 Отдельного адреса и команды запуска фронтенда пока нет.
 [Сценарий поиска заявок](product.md#интерфейс-на-vuejs) описан в концепции продукта.
 
+## Обновление зависимостей после git pull
+
+Если изменился `Dockerfile`, пересоберите образ и запустите сервисы.
+
+```bash
+docker compose --env-file .env --env-file .env.local up -d --build --wait
+```
+
+Если изменился `composer.lock`, установите библиотеки вручную.
+При непустом `vendor/` автоматическая установка пропускается.
+
+```bash
+docker compose --env-file .env --env-file .env.local exec php composer install
+```
+
 ## Диагностика
+
+Первая команда показывает загруженные модули PHP. Вторая проверяет,
+подходят ли версия PHP и расширения для пакетов из `composer.lock`.
+
+```bash
+docker compose --env-file .env --env-file .env.local exec -T php php -m
+docker compose --env-file .env --env-file .env.local exec -T php composer check-platform-reqs --lock
+```
+
 
 Если запуск не удался, посмотрите последние сообщения обоих сервисов.
 
