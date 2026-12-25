@@ -800,3 +800,23 @@ make check-docs
 bash -n docs/study/fetch.sh
 git diff --check
 ```
+
+## 25.12.2026. Условия для собственного кода сервиса
+
+В корне обновили LICENSE и указали `proprietary` в composer.json.
+В THIRD_PARTY_NOTICES перенесли исходное уведомление MIT без правок
+и добавили сведения о Symfony Docker из исходного README. Уточнили
+README.md и docs/product.md. Для SDK решение отложено до подготовки пакета.
+Зависимости и composer.lock не меняли.
+
+В Bash без установки проверили исходные условия и метаданные.
+
+```bash
+git show 89dbf2c:README.md | grep -i -A4 license
+git show HEAD:LICENSE | diff - <(sed -n '/^Copyright/,$p' THIRD_PARTY_NOTICES)
+docker compose --env-file .env --env-file .env.local exec -T php composer validate --strict --no-check-publish
+git diff --check
+```
+
+До фиксации изменений сравнение с исходным LICENSE не показало различий
+в тексте MIT. Composer подтвердил корректность файла.

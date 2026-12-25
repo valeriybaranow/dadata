@@ -36,3 +36,9 @@
 - [Существующее приложение](docs/symfony-docker/existing-project.md), [Alpine](docs/symfony-docker/alpine.md), [MySQL](docs/symfony-docker/mysql.md).
 - [Агенты разработки](docs/symfony-docker/agents.md), [Makefile](docs/symfony-docker/makefile.md), [Xdebug](docs/symfony-docker/xdebug.md).
 - [Сертификаты](docs/symfony-docker/tls.md), [диагностика](docs/symfony-docker/troubleshooting.md), [развёртывание](docs/symfony-docker/production.md).
+
+## Лицензия
+
+На собственный код сервиса распространяются [проприетарные условия](LICENSE).
+Для каркаса Symfony и шаблона Symfony Docker сохранены [уведомления MIT](THIRD_PARTY_NOTICES).
+[Учебные материалы Symfony](docs/study/README.md#локальные-материалы-symfony) имеют отдельную лицензию.
