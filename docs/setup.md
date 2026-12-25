@@ -35,7 +35,7 @@ PHP и Composer устанавливать на компьютер не нужн
 понадобится интернет.
 
 1. Docker соберёт образ PHP по [Dockerfile](../Dockerfile). В него входят Composer,
-   расширения APCu, intl, OPcache, zip, pdo_pgsql и Xdebug для разработки.
+   расширения APCu, intl, OPcache, `zip`, pdo_pgsql и Xdebug для разработки.
 2. Если каталог `vendor/` отсутствует или пуст, [скрипт запуска](../frankenphp/docker-entrypoint.sh)
    выполнит `composer install`. Composer скачает Symfony, Doctrine и остальные
    библиотеки в `vendor/` по версиям из `composer.lock`.
@@ -98,7 +98,7 @@ docker compose --env-file .env --env-file .env.local exec -T php php bin/console
 Отдельного адреса и команды запуска фронтенда пока нет.
 [Сценарий поиска заявок](product.md#интерфейс-на-react) описан в концепции продукта.
 
-## Обновление зависимостей после git pull
+## Обновление зависимостей после `git pull`
 
 Если изменился `Dockerfile`, пересоберите образ и запустите сервисы.
 
@@ -121,19 +121,19 @@ docker compose --env-file .env --env-file .env.local exec php composer install
 make check
 ```
 
-Понадобятся GNU Make, Git, tar и curl. Make запускает сервисы и оставляет
+Понадобятся GNU Make, Git, `tar` и `curl`. Make запускает сервисы и оставляет
 их работать. При ошибке остальные независимые проверки продолжаются.
 Если хотя бы одна проверка не прошла, команда завершится с ошибкой.
 
-| Команда | Что проверяет |
-|---|---|
-| `make check-app` | Все проверки приложения без Super-Linter |
-| `make check-php` | Composer, синтаксис PHP, PSR-12, PHPStan и Psalm |
-| `make check-symfony` | YAML и контейнер сервисов Symfony |
-| `make check-http` | Доступность HTTP, включая перенаправление на HTTPS |
-| `make check-db` | Запрос `SELECT 1` через Doctrine |
-| `make check-docs` | Сверка копий документации Symfony с SHA256SUMS через `sha256sum` |
-| `make check-lint` | Super-Linter с настройками проверок из GitHub Actions |
+| Команда              | Что проверяет                                                    |
+| -------------------- | ---------------------------------------------------------------- |
+| `make check-app`     | Все проверки приложения без Super-Linter                         |
+| `make check-php`     | Composer, синтаксис PHP, PSR-12, PHPStan и Psalm                 |
+| `make check-symfony` | YAML и контейнер сервисов Symfony                                |
+| `make check-http`    | Доступность HTTP, включая перенаправление на HTTPS               |
+| `make check-db`      | Запрос `SELECT 1` через Doctrine                                 |
+| `make check-docs`    | Сверка копий документации Symfony с SHA256SUMS через `sha256sum` |
+| `make check-lint`    | Super-Linter с настройками проверок из GitHub Actions            |
 
 При первом запуске Super-Linter Docker скачает образ из GHCR.
 Проверяются рабочие версии отслеживаемых файлов. Чтобы включить новый файл,

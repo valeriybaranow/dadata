@@ -5,7 +5,7 @@
 
 Нужны Docker и редактор с поддержкой Dev Containers. Измените
 .devcontainer/devcontainer.json и пересоберите контейнер через
-Dev Containers: Rebuild Container в VS Code.
+Dev Containers: Rebuild Container в Visual Studio Code.
 
 ## OpenCode
 
@@ -34,7 +34,7 @@ Ollama на хосте и укажите в настройках провайд�
 http://host.docker.internal:11434
 ```
 
-Для LM Studio используйте http://host.docker.internal:1234. Для удалённой
+Для LM Studio используйте <http://host.docker.internal:1234>. Для удалённой
 модели настройте ключ по [инструкции провайдера](https://opencode.ai/docs/providers/).
 Учитывайте передачу данных за пределы компьютера.
 
@@ -91,7 +91,7 @@ symfony-lsp check --format=json src/ templates/
 
 При блокировке нужного домена проверьте список разрешённых адресов
 и перезапустите контейнер. Если запуск прерывается, проверьте журналы
-postStartCommand и права скрипта. Без VS Code используйте терминал
+postStartCommand и права скрипта. Без Visual Studio Code используйте терминал
 редактора с поддержкой Dev Containers.
 
 [Сборка проекта](../setup.md) · [Полная исходная инструкция Symfony Docker](https://github.com/valeriybaranow/dadata/blob/89dbf2c13eb66638487687256d26a70e11b30056/docs/agents.md)

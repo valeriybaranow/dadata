@@ -19,26 +19,26 @@
 Внешние ссылки, включаемые фрагменты и изображения требуют сети.
 Не заучивать главы целиком. Найти нужный механизм и проверить на примере проекта.
 
-| Этап | Глава | Что разобрать |
-|---|---|---|
-| 1 | [HttpKernel](symfony/http_kernel.rst) | Ранний ответ, исключение, вложенный запрос |
-| 1–3 | [Compiler Passes](symfony/compiler_passes.rst) | Проверки графа зависимостей при сборке |
-| 1 | [Контейнер сервисов](symfony/service_container.rst) | Кто создаёт объект подключения и как он попадает в конструктор |
-| 1–3 | [Doctrine](symfony/doctrine.rst) | Разница между подключением, сущностью и миграцией |
-| 3–4 | [Тестирование](symfony/testing.rst) | Когда достаточно модульного теста и когда требуется ядро |
-| 4 | [Первая страница](symfony/page_creation.rst) | Как маршрут приводит запрос к контроллеру CRM |
-| 5 | [Консоль](symfony/console.rst) | Аргументы и код завершения команды импорта |
-| 5, 8 | [Messenger](symfony/messenger.rst) | Доставка сообщения, повтор, очередь ошибок |
-| 6 | [RateLimiter](symfony/rate_limiter.rst) | Что ограничиваем при пакетных запросах |
-| 6, 9 | [Деплой](symfony/deployment.rst) | Порядок подготовки версии и переключения |
-| 7 | [HttpClient](symfony/http_client.rst) | Как SDK обрабатывает ошибку ответа и таймаут |
+| Этап | Глава                                               | Что разобрать                                                  |
+| ---- | --------------------------------------------------- | -------------------------------------------------------------- |
+| 1    | [HttpKernel](symfony/http_kernel.rst)               | Ранний ответ, исключение, вложенный запрос                     |
+| 1–3  | [Compiler Passes](symfony/compiler_passes.rst)      | Проверки графа зависимостей при сборке                         |
+| 1    | [Контейнер сервисов](symfony/service_container.rst) | Кто создаёт объект подключения и как он попадает в конструктор |
+| 1–3  | [Doctrine](symfony/doctrine.rst)                    | Разница между подключением, сущностью и миграцией              |
+| 3–4  | [Тестирование](symfony/testing.rst)                 | Когда достаточно модульного теста и когда требуется ядро       |
+| 4    | [Первая страница](symfony/page_creation.rst)        | Как маршрут приводит запрос к контроллеру CRM                  |
+| 5    | [Консоль](symfony/console.rst)                      | Аргументы и код завершения команды импорта                     |
+| 5, 8 | [Messenger](symfony/messenger.rst)                  | Доставка сообщения, повтор, очередь ошибок                     |
+| 6    | [RateLimiter](symfony/rate_limiter.rst)             | Что ограничиваем при пакетных запросах                         |
+| 6, 9 | [Деплой](symfony/deployment.rst)                    | Порядок подготовки версии и переключения                       |
+| 7    | [HttpClient](symfony/http_client.rst)               | Как SDK обрабатывает ошибку ответа и таймаут                   |
 
 ## Дополнительное чтение в сети
 
 - 1–3. [Сеть Compose](https://docs.docker.com/compose/how-tos/networking/)
   и [портал ФИАС](https://fias.nalog.ru/). Найти имя сервиса БД и источник адресных данных.
 - 4. [Планы PostgreSQL 16](https://www.postgresql.org/docs/16/using-explain.html)
-  и [React](https://react.dev/learn). Проследить поиск от ввода до SQL.
+     и [React](https://react.dev/learn). Проследить поиск от ввода до SQL.
 - 7–9. [Prometheus](https://prometheus.io/docs/introduction/overview/),
   [Grafana](https://grafana.com/docs/grafana/latest/) и
   [Caddy reverse_proxy](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy).

@@ -80,7 +80,9 @@ check-lint:
 	@set -eo pipefail; \
 	tmp=$$(mktemp -d); \
 	trap 'rm -rf "$$tmp"' EXIT; \
-	git ls-files -z | tar --null -T - -cf - | tar -xf - -C "$$tmp"; \
+	git ls-files -z | while IFS= read -r -d '' file; do \
+		if [[ -f "$$file" ]]; then printf '%s\0' "$$file"; fi; \
+	done | tar --null -T - -cf - | tar -xf - -C "$$tmp"; \
 	sed -nE 's/^ +(VALIDATE_[A-Z_]+): (true|false)$$/\1=\2/p' .github/workflows/ci.yaml | \
 	docker run --rm --env-file /dev/stdin -e RUN_LOCAL=true -e USE_FIND_ALGORITHM=true \
 		-e DEFAULT_WORKSPACE=/github/workspace -v "$$tmp:/github/workspace" $(SUPER_LINTER)

@@ -1,2 +1,5 @@
 # Генерируется Symfony при сборке контейнера.
 config/schema.json
+
+# Оригинал лицензии входит в SHA256SUMS.
+docs/study/symfony/LICENSE.md

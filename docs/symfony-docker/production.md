@@ -37,7 +37,6 @@ SERVER_NAME=:80. Закройте прямой доступ к внутренн�
 Переменные для процесса PHP можно передать через compose.prod.yaml.
 
 ```yaml
-
 services:
   php:
     env_file:

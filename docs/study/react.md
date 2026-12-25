@@ -11,33 +11,33 @@
 Когда появится проект React с Vite, сохрани пример в `src/App.jsx` фронтенда.
 
 ```jsx
-import { useState } from 'react'
+import { useState } from "react";
 
 const streets = [
-  { id: 1, name: 'Москва, Ленина' },
-  { id: 2, name: 'Казань, Ленина' },
-  { id: 3, name: 'Самара, Полевая' },
-]
+  { id: 1, name: "Москва, Ленина" },
+  { id: 2, name: "Казань, Ленина" },
+  { id: 3, name: "Самара, Полевая" },
+];
 
 function StreetButton({ street, onSelect }) {
   return (
     <button type="button" onClick={() => onSelect(street)}>
       {street.name}
     </button>
-  )
+  );
 }
 
 export default function App() {
-  const [query, setQuery] = useState('')
-  const [selected, setSelected] = useState(null)
-  const text = query.trim().toLowerCase()
+  const [query, setQuery] = useState("");
+  const [selected, setSelected] = useState(null);
+  const text = query.trim().toLowerCase();
   const matches = text
-    ? streets.filter(street => street.name.toLowerCase().includes(text))
-    : []
+    ? streets.filter((street) => street.name.toLowerCase().includes(text))
+    : [];
 
   function handleChange(event) {
-    setQuery(event.target.value)
-    setSelected(null)
+    setQuery(event.target.value);
+    setSelected(null);
   }
 
   return (
@@ -45,10 +45,14 @@ export default function App() {
       <label htmlFor="street">Город или улица</label>
       <input id="street" value={query} onChange={handleChange} />
       <p role="status">
-        {!text ? 'Начните вводить адрес' : matches.length ? '' : 'Совпадений нет'}
+        {!text
+          ? "Начните вводить адрес"
+          : matches.length
+            ? ""
+            : "Совпадений нет"}
       </p>
       <ul>
-        {matches.map(street => (
+        {matches.map((street) => (
           <li key={street.id}>
             <StreetButton street={street} onSelect={setSelected} />
           </li>
@@ -56,7 +60,7 @@ export default function App() {
       </ul>
       {selected && <p>Выбрано — {selected.name}</p>}
     </section>
-  )
+  );
 }
 ```
 
@@ -80,39 +84,39 @@ export default function App() {
 `matches` следующим фрагментом.
 
 ```jsx
-const [matches, setMatches] = useState([])
-const [status, setStatus] = useState('idle')
-const [retry, setRetry] = useState(0)
+const [matches, setMatches] = useState([]);
+const [status, setStatus] = useState("idle");
+const [retry, setRetry] = useState(0);
 
 useEffect(() => {
-  setMatches([])
+  setMatches([]);
   if (!text) {
-    setStatus('idle')
-    return
+    setStatus("idle");
+    return;
   }
 
-  setStatus('loading')
-  const controller = new AbortController()
-  const { signal } = controller
+  setStatus("loading");
+  const controller = new AbortController();
+  const { signal } = controller;
   const timer = setTimeout(async () => {
     try {
-      const url = '/api/streets?q=' + encodeURIComponent(text)
-      const response = await fetch(url, { signal })
-      if (!response.ok) throw new Error()
-      const rows = await response.json()
-      if (signal.aborted) return
-      setMatches(rows)
-      setStatus('ready')
+      const url = "/api/streets?q=" + encodeURIComponent(text);
+      const response = await fetch(url, { signal });
+      if (!response.ok) throw new Error();
+      const rows = await response.json();
+      if (signal.aborted) return;
+      setMatches(rows);
+      setStatus("ready");
     } catch {
-      if (!signal.aborted) setStatus('error')
+      if (!signal.aborted) setStatus("error");
     }
-  }, 300)
+  }, 300);
 
   return () => {
-    clearTimeout(timer)
-    controller.abort()
-  }
-}, [text, retry])
+    clearTimeout(timer);
+    controller.abort();
+  };
+}, [text, retry]);
 ```
 
 При изменении текста React вызывает функцию очистки предыдущего эффекта.
@@ -123,13 +127,13 @@ useEffect(() => {
 ```jsx
 <>
   <p role="status">
-    {status === 'idle' && 'Начните вводить адрес'}
-    {status === 'loading' && 'Ищем улицы…'}
-    {status === 'ready' && matches.length === 0 && 'Совпадений нет'}
-    {status === 'error' && 'Не удалось загрузить улицы'}
+    {status === "idle" && "Начните вводить адрес"}
+    {status === "loading" && "Ищем улицы…"}
+    {status === "ready" && matches.length === 0 && "Совпадений нет"}
+    {status === "error" && "Не удалось загрузить улицы"}
   </p>
-  {status === 'error' && (
-    <button type="button" onClick={() => setRetry(n => n + 1)}>
+  {status === "error" && (
+    <button type="button" onClick={() => setRetry((n) => n + 1)}>
       Повторить
     </button>
   )}

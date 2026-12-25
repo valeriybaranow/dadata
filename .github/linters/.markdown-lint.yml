@@ -1,0 +1,17 @@
+---
+# Настройки Super-Linter 9.0.0 для Markdown.
+MD004: false
+MD007:
+    indent: 2
+MD013:
+    line_length: 400
+MD026:
+    punctuation: ".,;:!。，；:"
+MD029: false
+MD033: false
+MD036: false
+blank_lines: false
+
+# Табуляция значима в командах Make и патчах с исходными отступами.
+MD010:
+    ignore_code_languages: [diff, makefile]

@@ -12,7 +12,7 @@ docker compose run --rm php chown -R $(id -u):$(id -g) .
 
 ## Соединение и сертификаты
 
-Проверьте [TLS](tls.md), вывод docker compose ps и журналы php и database.
+Проверьте [TLS](tls.md), вывод `docker compose ps` и журналы php и database.
 Убедитесь, что используются те же файлы окружения, что и при запуске.
 
 ## Разные образы для разработки и сервера

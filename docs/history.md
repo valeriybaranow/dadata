@@ -93,7 +93,7 @@ docker compose --env-file .env --env-file .env.local exec php php bin/console db
 ```
 
 Повторная сборка устанавливает драйвер PostgreSQL. Ожидается результат 1.
-Откройте https://localhost и подтвердите локальный сертификат для разработки.
+Откройте <https://localhost> и подтвердите локальный сертификат для разработки.
 
 Остановка с сохранением тома базы данных.
 
@@ -123,7 +123,7 @@ test -s AGENTS.md && test -s docs/product.md
 ## Шаг 3. Документация и план обучения
 
 Разделили описание продукта, учебную программу и дорожную карту. Обновили
-правила для следующих диалогов, README и русские справки по шаблону.
+правила для следующих диалогов, `README` и русские справки по шаблону.
 Для этого шага достаточно файлов репозитория. Устанавливать пакеты не нужно.
 
 ```bash
@@ -136,8 +136,8 @@ git diff --check
 Ожидаемый результат — код 0 без сообщений об ошибках.
 
 При проверке 18 документов найдены все 49 локальных ссылок и их цели.
-Все 14 блоков Bash прошли проверку синтаксиса через bash -n. Проверка
-наличия файлов и git diff --check завершились без ошибок. Внешние ссылки
+Все 14 блоков Bash прошли проверку синтаксиса через `bash -n`. Проверка
+наличия файлов и `git diff --check` завершились без ошибок. Внешние ссылки
 и запуск дополнительных вариантов шаблона не проверялись.
 
 ## Шаг 4. Подготовка первого коммита
@@ -231,7 +231,7 @@ Git не выявил ошибок пробелов. Код и инфрастр�
 
 ## Шаг 9. План и учебная библиотека
 
-21.12.2026, корень проекта, Bash, curl, Python 3 и GNU sha256sum. Проверили
+21.12.2026, корень проекта, Bash, `curl`, Python 3 и GNU sha256sum. Проверили
 `git status --short`. Вручную добавили docs/plan.md, docs/study/README.md,
 docs/study/01-connection.md и docs/study/fetch.sh. Обновили AGENTS.md, README.md,
 docs/learning.md и docs/roadmap.md. Установок и интерактивных настроек не было.
@@ -343,13 +343,13 @@ FrameworkBundle 8.2.2, ORM 3.8.0, DBAL 4.6.0. Версии 48 пакетов с�
 
 ## Шаг 12. Уровень учебных материалов
 
-21.12.2026. Из корня проекта в Bash после git status --short уточнили AGENTS.md,
+21.12.2026. Из корня проекта в Bash после `git status --short` уточнили AGENTS.md,
 docs/plan.md, docs/learning.md и docs/study/README.md. Добавили senior.md и
 vue.md в docs/study. Вводные материалы Symfony оставили для справки.
 Путь components/dependency_injection/compilation.rst вернул 404. Проверили
 дерево ветки и добавили реальные пути в docs/study/fetch.sh. Установок не было.
 
-```bash
+````bash
 curl -fsSL 'https://api.github.com/repos/symfony/symfony-docs/git/trees/8.2?recursive=1' | python3 -c 'import json,sys; print([x["path"] for x in json.load(sys.stdin)["tree"] if "compil" in x["path"] or "http_kernel" in x["path"]][:20])'
 (
 cd docs/study/symfony
@@ -371,14 +371,14 @@ for p in Path('docs/study').glob('*.md'):
     for js in re.findall(r'<script setup>\n(.*?)</script>|```js\n(.*?)```',s,re.S):
         subprocess.run(['node','--input-type=module','--check'], input=''.join(js),text=True,check=True)
 PY
-```
+````
 
 Проверены 11 глав, лицензия, синтаксис загрузчика, локальные пути и синтаксис
 JavaScript в Node.js 24.22.1. Сборку Vue и опыты на стенде не проводили.
 
 ## Шаг 13. Очистка шаблона
 
-21.12.2026. Из корня проекта в Bash проверили git status --short. На стенде
+21.12.2026. Из корня проекта в Bash проверили `git status --short`. На стенде
 из шага 11 использовали существующий образ и vendor. Установок и ручных
 ответов не было. Справку шаблона отделили от документов проекта.
 
@@ -430,12 +430,12 @@ PY
 
 Оба контейнера healthy. У PHP опубликованы только TCP 80 и 443. Проверки
 FrankenPHP, Symfony, YAML и ссылок прошли. Получили 1 и ожидаемый HTTP 404
-для удалённого маршрута. Проверка curl пропускает доверие к локальному
+для удалённого маршрута. Проверка `curl` пропускает доверие к локальному
 сертификату. Полный CI и сборку prod не запускали.
 
 ## Шаг 14. План практики CI/CD
 
-Из корня проекта в Bash проверили git status -sb и git diff --check.
+Из корня проекта в Bash проверили `git status -sb` и `git diff --check`.
 Зафиксировали конфигурацию шага 13 отдельно от учебных материалов.
 
 ```bash
@@ -445,7 +445,7 @@ git commit -m "Убрать Mercure, Vulcain и HTTP/3 из шаблона и п
 
 Получили 80d118c. Вручную дополнили docs/plan.md, docs/learning.md и
 docs/roadmap.md. Установок нет. Проверки ветки, Runner и CD запланированы.
-Проверка git diff --check прошла. Для фиксации и отправки из main:
+Проверка `git diff --check` прошла. Для фиксации и отправки из main:
 
 ```bash
 git add -- docs/plan.md docs/learning.md docs/roadmap.md docs/setup.md
@@ -460,12 +460,12 @@ git push origin main
 AGENTS.md, docs/learning.md, docs/plan.md, docs/roadmap.md и docs/study/01-connection.md.
 Установок не было. Docker Compose 2.40.3 принял конфигурацию.
 
-```bash
+````bash
 docker compose --env-file .env --env-file .env.local ps --services
 docker compose --env-file .env --env-file .env.local config -q
 sed -n '/^```bash$/,/^```$/p' docs/setup.md | grep -v '^```' | bash -n
 git diff --check
-```
+````
 
 После разрешения доступа к Docker в списке запущенных сервисов был только php.
 Синтаксис Bash и пробелы проверены. Запуск и SELECT 1 не выполняли.
@@ -524,7 +524,24 @@ git diff --check
 не воспроизвела проблему. Для install понадобилась копия lock с platform-overrides.
 
 ```bash
-docker compose --env-file .env --env-file .env.local exec -T php sh -ec 'd=$(mktemp -d); cp composer.json composer.lock "$d"; cd "$d"; composer config --no-plugins platform.php 8.5.11; composer config --no-plugins platform.ext-xml false; php -r "chmod(\"composer.lock\",0644);" ; sed -i "1a\\    \"platform-overrides\": {\"php\":\"8.5.11\",\"ext-xml\":false}," composer.lock; if composer install --dry-run --no-plugins --no-scripts >log 2>&1; then exit 1; fi; head -12 log; grep -m2 "8.5.11\|ext-xml" log; COMPOSER_IGNORE_PLATFORM_REQ=php,ext-xml composer install --dry-run --no-plugins --no-scripts >log 2>&1 || { tail log; exit 1; }; head -3 log; cd /app; composer check-platform-reqs'
+docker compose --env-file .env --env-file .env.local exec -T php sh -ec 'd=$(mktemp -d);
+cp composer.json composer.lock "$d";
+cd "$d";
+composer config --no-plugins platform.php 8.5.11;
+composer config --no-plugins platform.ext-xml false;
+php -r "chmod(\"composer.lock\",0644);";
+sed -i "1a\\    \"platform-overrides\": {\"php\":\"8.5.11\",\"ext-xml\":false}," composer.lock;
+if composer install --dry-run --no-plugins --no-scripts >log 2>&1;
+then exit 1;
+fi;
+head -12 log;
+grep -m2 "8.5.11\|ext-xml" log;
+COMPOSER_IGNORE_PLATFORM_REQ=php,ext-xml composer install --dry-run --no-plugins --no-scripts >log 2>&1 || { tail log;
+exit 1;
+};
+head -3 log;
+cd /app;
+composer check-platform-reqs'
 python3 -c 'import yaml; yaml.safe_load(open(".github/workflows/ci.yaml"))'
 git diff --check
 ```
@@ -572,7 +589,7 @@ docker compose exec -T php php -m
 git diff --check
 ```
 
-Все требования выполнены на PHP 8.5.14. Модули xml и pdo_pgsql загружены.
+Все требования выполнены на PHP 8.5.14. Модули `xml` и `pdo_pgsql` загружены.
 
 ## 25.12.2026. Диагностика Super-Linter
 
@@ -600,7 +617,7 @@ git diff --check
 В fetch.sh добавили -- перед именами файлов для sha256sum. В .env
 отсортировали POSTGRES_*. В .prettierignore внесли генерируемую схему.
 Проверки скриптов, переменных, JSON и YAML прошли. Сравнили вывод
-docker compose -p dadata config --no-path-resolution с копией HEAD.
+`docker compose -p dadata config --no-path-resolution` с копией HEAD.
 Различий нет. Symfony проверил 8 файлов и контейнер.
 
 Gitleaks нашёл два учебных примера в testing.rst и messenger.rst.
@@ -633,7 +650,7 @@ git diff --check
 Проверки PHP, YAML и контейнера Symfony прошли. HTTP вернул 308, Doctrine
 получила 1. Docker прервал скачивание slim-v9.0.0 из GHCR с EOF.
 При повторе Docker снова вернул 125. Общий запуск корректно завершился
-с кодом 2. Подменой docker во временном PATH проверили передачу девяти
+с кодом 2. Подменой `docker` во временном PATH проверили передачу девяти
 флагов и отсутствие .env.local и vendor в копии. Реальный запуск
 Super-Linter остаётся проверить после загрузки образа.
 
@@ -728,3 +745,42 @@ git diff --check
 и парсер babel из Prettier 3.9.8 проверили синтаксис обоих вариантов JSX.
 Локальный фильтр вернул две улицы для « ЛЕНИНА », одну для «Полевая»
 и пустой список для пробела. Сборку и работу в браузере ещё не проверяли.
+
+## 25.12.2026. Пять проверок документации и повторов кода
+
+Из корня проверили рабочие версии файлов, включая новые документы React.
+JSCPD нашёл 25 повторов только в генерируемых config/reference.php и
+config/schema.json. В .github/linters/.jscpd.json исключили их, порог оставили
+нулевым. В .github/linters/.codespellrc исключили оригиналы Symfony,
+в .markdownlintignore и .prettierignore — их лицензию. Контрольные суммы
+проверяет `make check-docs`. В .github/linters/.markdown-lint.yml сохранили
+правила Super-Linter 9.0.0 и разрешили табуляцию в блоках `diff` и `makefile`.
+
+В Markdown выровняли таблицы, оформили имена команд и ссылки. При проверке
+Makefile обнаружили ошибку копирования удалённого файла до фиксации удаления.
+Теперь check-lint пропускает отсутствующие пути. Проверили подготовку копии.
+
+Для повторения отдельных проверок из Bash после добавления новых файлов
+в Git можно установить инструменты во временный каталог. Пакеты приложения
+не менялись. Настройки textlint взяли из исходников тега v9.0.0.
+
+```bash
+d=$(mktemp -d)
+npm install --prefix "$d" --ignore-scripts --no-audit --no-fund prettier@3.9.8 markdownlint-cli@0.49.1 jscpd@5.3.0 textlint@15.8.0 textlint-rule-terminology@5.2.16 textlint-filter-rule-comments@1.3.0
+python3 -m pip install --target "$d" codespell==2.4.3
+curl -fsSL https://raw.githubusercontent.com/super-linter/super-linter/v9.0.0/TEMPLATES/.textlintrc -o "$d/.textlintrc"
+export PATH="$d/node_modules/.bin:$PATH"
+mapfile -d '' files < <(git ls-files -z)
+mapfile -d '' md < <(git ls-files -z '*.md')
+markdownlint -c .github/linters/.markdown-lint.yml "${md[@]}"
+prettier --check "${md[@]}"
+textlint -c "$d/.textlintrc" "${md[@]}"
+PYTHONPATH="$d" "$d/bin/codespell" --config .github/linters/.codespellrc "${files[@]}"
+jscpd --config .github/linters/.jscpd.json --reporters json --output "$d/out" "${files[@]}"
+make check-docs
+git diff --check
+```
+
+В отдельных временных каталогах проверки прошли. На контрольных файлах
+линтеры обнаружили дублирование PHP, опечатку и ссылку без разметки.
+Повторный запуск GitHub Actions пока не проверяли.

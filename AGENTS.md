@@ -8,7 +8,7 @@
 оценки, эмодзи и восклицания. В коммите укажи изменение одной строкой,
 при необходимости добавь причину.
 
-Сначала прочитай [README](README.md) и пять документов ниже. Проверь
+Сначала прочитай [`README`](README.md) и пять документов ниже. Проверь
 `git status --short`, текущий код и последние записи журнала. Сохраняй
 незавершённую работу пользователя. Веди документы вместе с кодом.
 
@@ -98,7 +98,7 @@
 
 Проверяй команды через list и help. Полезны debug:autowiring,
 debug:autoconfiguration, debug:config, debug:router, debug:container --env-vars,
-debug:messenger, debug:event-dispatcher, lint:container, lint:yaml config/
+debug:messenger, debug:event-dispatcher, lint:container, `lint:yaml config/`
 и lint:twig templates/ при наличии соответствующих пакетов. Не публикуй секреты
 из вывода. Сверяй изменения API в vendor/symfony/*/CHANGELOG.md, исходники
 и [документацию Symfony](https://symfony.com/doc/8.2/index.html) нужной версии.
