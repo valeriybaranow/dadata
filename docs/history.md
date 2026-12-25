@@ -560,3 +560,16 @@ PSR-12 в public/index.php и config/preload.php. Исправили пробе�
 кеша подавили UnresolvableInclude. Для config/reference.php оставили проверку
 синтаксиса, файл генерирует Symfony. PHPStan 2.4.1, Psalm, PSR-12, синтаксис,
 Composer и lint:container прошли на PHP 8.5.14. Удалённый CI не запускали.
+
+## 25.12.2026. Проверка установки PHP
+
+В docs/setup.md перенесли проверки из диагностики в раздел запуска.
+Убрали --lock, чтобы проверять установленные пакеты. Из корня без установки выполнили
+
+```bash
+docker compose exec -T php composer check-platform-reqs
+docker compose exec -T php php -m
+git diff --check
+```
+
+Все требования выполнены на PHP 8.5.14. Модули xml и pdo_pgsql загружены.

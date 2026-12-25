@@ -44,6 +44,26 @@ PHP и Composer устанавливать на компьютер не нужн
 
 ```bash
 docker compose --env-file .env --env-file .env.local up -d --wait
+```
+
+### Проверка установки PHP и библиотек
+
+После запуска выполните обе команды из корня проекта. Сразу после `exec -T`
+идёт имя сервиса `php`, затем команда внутри контейнера.
+
+```bash
+docker compose exec -T php composer check-platform-reqs
+docker compose exec -T php php -m
+```
+
+- `composer check-platform-reqs` сверяет версию PHP и расширения с требованиями
+  установленных пакетов из `vendor/`. Для каждого требования ожидается `success`.
+- `php -m` показывает загруженные модули. Найдите в списке `xml` для Symfony
+  и `pdo_pgsql` для подключения к PostgreSQL.
+
+### Проверка подключения к базе
+
+```bash
 docker compose --env-file .env --env-file .env.local exec php php bin/console dbal:run-sql 'SELECT 1'
 ```
 
@@ -96,15 +116,6 @@ docker compose --env-file .env --env-file .env.local exec -T php composer lint:p
 ```
 
 ## Диагностика
-
-Первая команда показывает загруженные модули PHP. Вторая проверяет,
-подходят ли версия PHP и расширения для пакетов из `composer.lock`.
-
-```bash
-docker compose --env-file .env --env-file .env.local exec -T php php -m
-docker compose --env-file .env --env-file .env.local exec -T php composer check-platform-reqs --lock
-```
-
 
 Если запуск не удался, посмотрите последние сообщения обоих сервисов.
 
