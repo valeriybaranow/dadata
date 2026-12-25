@@ -805,7 +805,7 @@ git diff --check
 
 В корне обновили LICENSE и указали `proprietary` в composer.json.
 В THIRD_PARTY_NOTICES перенесли исходное уведомление MIT без правок
-и добавили сведения о Symfony Docker из исходного README. Уточнили
+и добавили сведения о Symfony Docker из исходного `README.md`. Уточнили
 README.md и docs/product.md. Для SDK решение отложено до подготовки пакета.
 Зависимости и composer.lock не меняли.
 
@@ -820,3 +820,53 @@ git diff --check
 
 До фиксации изменений сравнение с исходным LICENSE не показало различий
 в тексте MIT. Composer подтвердил корректность файла.
+
+## 25.12.2026. Проверка терминологии в журнале
+
+На коммите f4b9200 правило terminology отметило имя файла в строке 808.
+Оформили `README.md` как код. Из корня повторили проверку всех файлов
+Markdown с прежними инструментами и конфигурацией Super-Linter 9.0.0.
+Для воспроизведения в новом временном каталоге выполните команды ниже.
+
+```bash
+d=$(mktemp -d)
+npm install --prefix "$d" --ignore-scripts --no-audit --no-fund textlint@15.8.0 textlint-rule-terminology@5.2.16 textlint-filter-rule-comments@1.3.0
+curl -fsSL https://codeload.github.com/super-linter/super-linter/tar.gz/refs/tags/v9.0.0 | tar xz -C "$d" --wildcards '*/TEMPLATES/.textlintrc'
+"$d/node_modules/.bin/textlint" -c "$d/super-linter-9.0.0/TEMPLATES/.textlintrc" $(git ls-files '*.md')
+git diff --check
+```
+
+После правки textlint 15.8.0 завершился без замечаний.
+
+## 25.12.2026. Свободные порты в GitHub Actions
+
+На машине выполнения задания Tests порт 443 был занят. В .github/workflows/ci.yaml
+для этого задания задали HTTP_PORT и HTTPS_PORT равными нулю. Docker назначает
+свободные порты. Адрес для генерации ссылок DEFAULT_URI задан отдельно, чтобы
+в него не попал порт 0. Проверка HTTP извлекает номер порта из вывода Compose.
+
+Из корня в Bash с Compose 2.40.3 запустили отдельный проект при занятых 80 и 443.
+Использовали готовые образы и копию vendor. Команды для отдельной оболочки
+
+```bash
+set -e
+d=$(mktemp -d)
+git archive HEAD | tar -x -C "$d"
+cp -a vendor "$d/"
+cp .github/workflows/ci.yaml "$d/.github/workflows/"
+cd "$d"
+export COMPOSE_PROJECT_NAME="dadata-ci-$$" HTTP_PORT=0 HTTPS_PORT=0 DEFAULT_URI=https://localhost
+trap 'docker compose down -v' EXIT
+docker compose up --wait --no-build
+docker compose port php 443
+address=$(docker compose port php 80)
+echo "$address"
+curl --fail-with-body --show-error "http://localhost:${address##*:}/" -w '%{http_code}\n'
+docker compose exec -T php composer lint:php > checks.log
+docker compose exec -T php php bin/console lint:container
+docker compose exec -T php php bin/console dbal:run-sql 'SELECT 1'
+```
+
+Оба сервиса готовы. HTTP на 32769 вернул 308, HTTPS опубликован на 32770.
+Проверки PHP и контейнера Symfony прошли. PostgreSQL вернул 1. При выходе
+удалены контейнеры и тома временного проекта. Запуск на GitHub ещё не проверен.

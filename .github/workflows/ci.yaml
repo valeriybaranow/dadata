@@ -18,6 +18,11 @@ concurrency:
 jobs:
   tests:
     name: Tests
+    env:
+      # Docker выбирает свободные порты на машине runner.
+      HTTP_PORT: "0"
+      HTTPS_PORT: "0"
+      DEFAULT_URI: https://localhost
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -44,7 +49,9 @@ jobs:
       - name: Run PHP checks
         run: docker compose exec -T php composer lint:php
       - name: Check HTTP reachability
-        run: curl -v --fail-with-body http://localhost
+        run: |
+          address=$(docker compose port php 80)
+          curl --fail-with-body --show-error "http://localhost:${address##*:}/"
       - name: Check Symfony container
         run: docker compose exec -T php php bin/console lint:container
       - name: Check PostgreSQL connection through Doctrine
