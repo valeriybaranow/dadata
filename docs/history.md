@@ -573,3 +573,46 @@ git diff --check
 ```
 
 Все требования выполнены на PHP 8.5.14. Модули xml и pdo_pgsql загружены.
+
+## 25.12.2026. Диагностика Super-Linter
+
+В [запуске 51834047109](https://github.com/valeriybaranow/dadata/actions/runs/51834047109)
+Prettier отметил compose.yaml. Из корня повторили проверку отдельными
+утилитами во временном каталоге. Загрузка образа GHCR прерывалась с EOF.
+В командах ниже d указывает на каталог инструментов. Нужны Prettier 3.9.8,
+ShellCheck 0.11.0, shfmt 3.14.1, dotenv-linter 4.0.0 и Gitleaks 8.30.1.
+
+```bash
+docker pull ghcr.io/super-linter/super-linter:slim-v9.0.0
+"$d/node_modules/.bin/prettier" -l $(git ls-files '*.yaml' '*.json')
+"$d/shellcheck-v0.11.0/shellcheck" -f gcc docs/study/fetch.sh frankenphp/*.sh
+"$d/dotenv-linter" check .env .env.dev .env.local.example
+"$d/node_modules/.bin/prettier" --write compose.yaml compose.override.yaml
+chmod +x docs/study/fetch.sh
+"$d/shfmt" -w docs/study/fetch.sh
+"$d/node_modules/.bin/prettier" --write 'config/**/*.yaml'
+"$d/node_modules/.bin/prettier" --check $(git ls-files '*.yaml' '*.json')
+docker compose exec -T php php bin/console lint:yaml config/
+docker compose exec -T php php bin/console lint:container
+git diff --check
+```
+
+В fetch.sh добавили -- перед именами файлов для sha256sum. В .env
+отсортировали POSTGRES_*. В .prettierignore внесли генерируемую схему.
+Проверки скриптов, переменных, JSON и YAML прошли. Сравнили вывод
+docker compose -p dadata config --no-path-resolution с копией HEAD.
+Различий нет. Symfony проверил 8 файлов и контейнер.
+
+Gitleaks нашёл два учебных примера в testing.rst и messenger.rst.
+В .gitleaksignore внесли отпечатки для относительных путей и /github/workspace.
+Для проверки в чистой копии без локальных секретов выполнили
+
+```bash
+mkdir "$d/project"
+git archive HEAD | tar x -C "$d/project"
+cp .gitleaksignore "$d/project"
+(cd "$d/project" && ../gitleaks dir --redact .)
+```
+
+Совпадений нет. При копировании строки 1050 в конец testing.rst во временной
+копии сканер сообщил об одном совпадении. Полный CI остаётся проверить.
