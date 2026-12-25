@@ -616,3 +616,85 @@ cp .gitleaksignore "$d/project"
 
 Совпадений нет. При копировании строки 1050 в конец testing.rst во временной
 копии сканер сообщил об одном совпадении. Полный CI остаётся проверить.
+
+## 25.12.2026. Локальные проверки через Make
+
+В корне добавили Makefile и раздел в docs/setup.md. GNU Make 4.4.1
+запускает независимые цели с --keep-going, сохраняя общий код ошибки.
+Из Bash без ручных ответов выполнили следующие команды.
+
+```bash
+make -n check
+make check
+make check-lint
+git diff --check
+```
+
+Проверки PHP, YAML и контейнера Symfony прошли. HTTP вернул 308, Doctrine
+получила 1. Docker прервал скачивание slim-v9.0.0 из GHCR с EOF.
+При повторе Docker снова вернул 125. Общий запуск корректно завершился
+с кодом 2. Подменой docker во временном PATH проверили передачу девяти
+флагов и отсутствие .env.local и vendor в копии. Реальный запуск
+Super-Linter остаётся проверить после загрузки образа.
+
+## 25.12.2026. Учебные комментарии к Makefile
+
+В корне с GNU Make 4.4.1 сохранили список команд до добавления комментариев.
+В Makefile объяснили зависимости целей, команды Docker и работу Bash.
+В docs/learning.md добавили упражнение. Установок не было.
+
+```bash
+make -n check > /tmp/dadata-check-before-comments.txt
+# После добавления комментариев
+make -n check | diff -u /tmp/dadata-check-before-comments.txt -
+make -n check-db
+make -n check-app | grep -c 'up -d --wait'
+git diff --check
+```
+
+Список команд совпал. Для check-app получили один запуск up.
+Docker при этой проверке не запускали.
+
+## 25.12.2026. Запуск через make start
+
+В Makefile добавили start с зависимостью up. Обновили docs/setup.md.
+В корне проекта с GNU Make 4.4.1 и Compose 2.40.3 без установки выполнили
+
+```bash
+make -n start
+diff <(make -n start) <(make -n up)
+make start
+docker compose --env-file .env --env-file .env.local ps --services --status running
+curl -ksS -o /dev/null -w '%{http_code}\n' https://localhost/
+git diff --check
+```
+
+Команды совпали. При повторном запуске php и database получили статус Healthy.
+Страница / вернула ожидаемый HTTP 404. Маршрут пока не создан.
+
+## 25.12.2026. Поддержка Makefile
+
+В разделе «Запуск и тесты» файла AGENTS.md закрепили правило обновлять
+Makefile и docs/setup.md вместе с кодом. Из корня выполнили `git diff --check`.
+Ошибок нет. Команды проекта не менялись.
+
+## 25.12.2026. Отступы в документации Symfony и Makefile
+
+В корне воспроизвели 189 замечаний к копиям RST и 7 к Makefile.
+Первый запрос архива ec-linux-amd64.tar.gz вернул 404. Уточнили имя в
+GitHub Releases и распаковали EditorConfig Checker 4.0.2 во временный каталог.
+
+```bash
+d=$(mktemp -d)
+curl -fsSL https://github.com/editorconfig-checker/editorconfig-checker/releases/download/v4.0.2/editorconfig-checker-linux-amd64.tar.gz | tar xz -C "$d"
+"$d/editorconfig-checker" docs/study/symfony/*.rst
+"$d/editorconfig-checker" $(git ls-files) Makefile
+# После изменения .editorconfig и добавления check-docs
+make check-docs
+"$d/editorconfig-checker" $(git ls-files) Makefile
+git diff --check
+```
+
+В .editorconfig сняли фиксированную ширину отступа только для копий RST.
+Для Makefile задали табуляцию. В Makefile и docs/setup.md добавили check-docs.
+Проверка отступов и сверка SHA256SUMS прошли.

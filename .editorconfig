@@ -20,3 +20,11 @@ indent_size = 2
 [**.md]
 indent_size = unset
 indent_style = unset
+
+# В reStructuredText отступ зависит от вложенности списков и примеров.
+[docs/study/symfony/*.rst]
+indent_size = unset
+
+# Команды целей Make начинаются с табуляции.
+[Makefile]
+indent_style = tab

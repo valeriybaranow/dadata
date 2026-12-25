@@ -40,7 +40,14 @@ PHP и Composer устанавливать на компьютер не нужн
    выполнит `composer install`. Composer скачает Symfony, Doctrine и остальные
    библиотеки в `vendor/` по версиям из `composer.lock`.
 
-Для повторного запуска начните с этого шага.
+Для первого и повторного запуска с GNU Make выполните команду из корня проекта.
+
+```bash
+make start
+```
+
+Когда команда завершится, откройте [https://localhost/](https://localhost/).
+Если GNU Make не установлен, используйте ту же команду Docker Compose напрямую.
 
 ```bash
 docker compose --env-file .env --env-file .env.local up -d --wait
@@ -105,6 +112,32 @@ docker compose --env-file .env --env-file .env.local up -d --build --wait
 ```bash
 docker compose --env-file .env --env-file .env.local exec php composer install
 ```
+
+## Все проверки одной командой
+
+После настройки `.env.local` выполните в корне проекта
+
+```bash
+make check
+```
+
+Понадобятся GNU Make, Git, tar и curl. Make запускает сервисы и оставляет
+их работать. При ошибке остальные независимые проверки продолжаются.
+Если хотя бы одна проверка не прошла, команда завершится с ошибкой.
+
+| Команда | Что проверяет |
+|---|---|
+| `make check-app` | Все проверки приложения без Super-Linter |
+| `make check-php` | Composer, синтаксис PHP, PSR-12, PHPStan и Psalm |
+| `make check-symfony` | YAML и контейнер сервисов Symfony |
+| `make check-http` | Доступность HTTP, включая перенаправление на HTTPS |
+| `make check-db` | Запрос `SELECT 1` через Doctrine |
+| `make check-docs` | Сверка копий документации Symfony с SHA256SUMS через `sha256sum` |
+| `make check-lint` | Super-Linter с настройками проверок из GitHub Actions |
+
+При первом запуске Super-Linter Docker скачает образ из GHCR.
+Проверяются рабочие версии отслеживаемых файлов. Чтобы включить новый файл,
+добавьте его в Git. Локальные секреты из `.env.local` в копию не попадают.
 
 ## Проверки PHP
 
