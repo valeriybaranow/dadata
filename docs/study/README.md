@@ -5,7 +5,7 @@
 - [Symfony senior](senior.md#symfony-82). Начать с изоляции двух запросов в одном worker.
 - [PostgreSQL 16 senior](senior.md#postgresql-16). Планы, MVCC, массовая запись.
 - [Инфраструктура](senior.md#инфраструктура). Бюджет соединений, диагностика, откат.
-- [Vue 3 с нуля](vue.md). Компонент поиска, реактивность, события и запросы.
+- [React с нуля](react.md). Компонент поиска, состояние, события и запросы.
 
 Отметки ведём в [плане](../plan.md). [Проверка подключения](01-connection.md)
 остаётся памяткой по диагностике. Вводные главы Symfony храним для справки.
@@ -38,7 +38,7 @@
 - 1–3. [Сеть Compose](https://docs.docker.com/compose/how-tos/networking/)
   и [портал ФИАС](https://fias.nalog.ru/). Найти имя сервиса БД и источник адресных данных.
 - 4. [Планы PostgreSQL 16](https://www.postgresql.org/docs/16/using-explain.html)
-  и [Vue.js](https://vuejs.org/guide/introduction.html). Проследить поиск от ввода до SQL.
+  и [React](https://react.dev/learn). Проследить поиск от ввода до SQL.
 - 7–9. [Prometheus](https://prometheus.io/docs/introduction/overview/),
   [Grafana](https://grafana.com/docs/grafana/latest/) и
   [Caddy reverse_proxy](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy).
