@@ -511,3 +511,52 @@ git diff --check
 ```
 
 Все шесть расширений загружены. Composer показал success для PHP 8.5.14.
+
+## 25.12.2026. Проверка платформы PHP в CI
+
+[Запуск 50874372527](https://github.com/valeriybaranow/dadata/actions/runs/50874372527)
+остановился при установке пакетов в Super-Linter slim v9.0.0.
+В .github/workflows/ci.yaml только для Lint пропускаем требования php и ext-xml
+и запуск Symfony после установки. Tests проверяет реальное окружение полностью.
+Убрать исключения после обновления PHP и появления ext-xml в линтере.
+
+Тест из корня в работающем контейнере. Подмена только в composer.json
+не воспроизвела проблему. Для install понадобилась копия lock с platform-overrides.
+
+```bash
+docker compose --env-file .env --env-file .env.local exec -T php sh -ec 'd=$(mktemp -d); cp composer.json composer.lock "$d"; cd "$d"; composer config --no-plugins platform.php 8.5.11; composer config --no-plugins platform.ext-xml false; php -r "chmod(\"composer.lock\",0644);" ; sed -i "1a\\    \"platform-overrides\": {\"php\":\"8.5.11\",\"ext-xml\":false}," composer.lock; if composer install --dry-run --no-plugins --no-scripts >log 2>&1; then exit 1; fi; head -12 log; grep -m2 "8.5.11\|ext-xml" log; COMPOSER_IGNORE_PLATFORM_REQ=php,ext-xml composer install --dry-run --no-plugins --no-scripts >log 2>&1 || { tail log; exit 1; }; head -3 log; cd /app; composer check-platform-reqs'
+python3 -c 'import yaml; yaml.safe_load(open(".github/workflows/ci.yaml"))'
+git diff --check
+```
+
+До исключений получили обе ошибки. С исключениями пробная установка прошла.
+В контейнере приложения PHP 8.5.14 и ext-xml прошли проверку.
+Полный запуск GitHub Actions остаётся проверить.
+
+## 25.12.2026. Перенос PHP-проверок в Tests
+
+Предыдущий обход отменён. В .github/workflows/ci.yaml отключили четыре
+PHP-проверки Super-Linter и перенесли их в контейнер приложения.
+Из корня в Bash без ручных ответов выполнили следующие команды.
+
+```bash
+php_container=(docker compose --env-file .env --env-file .env.local exec -T -u 1000:1000 -e COMPOSER_HOME=/tmp/dadata-composer php)
+"${php_container[@]}" composer require --dev phpstan/phpstan squizlabs/php_codesniffer vimeo/psalm --no-interaction --dry-run --no-progress
+"${php_container[@]}" composer require --dev phpstan/phpstan squizlabs/php_codesniffer vimeo/psalm --no-interaction --no-scripts --no-progress
+"${php_container[@]}" composer lint:php
+"${php_container[@]}" vendor/bin/psalm --no-progress --show-info=true --no-cache
+"${php_container[@]}" composer lint:php
+"${php_container[@]}" php bin/console lint:container
+python3 -c 'import yaml; yaml.safe_load(open(".github/workflows/ci.yaml"))'
+git diff --check
+```
+
+Composer добавил 43 пакета разработки без обновления старых. Изменились
+composer.json, composer.lock и symfony.lock. Добавили lint:php, phpstan.neon,
+psalm.xml и команду в docs/setup.md. PHP_CodeSniffer 4.0.4 нашёл нарушения
+PSR-12 в public/index.php и config/preload.php. Исправили пробелы.
+По отчёту Psalm 7.52.0 уточнили тип контекста, сделали src/Kernel.php final
+и явно обработали false от glob. Только для динамического require файлов
+кеша подавили UnresolvableInclude. Для config/reference.php оставили проверку
+синтаксиса, файл генерирует Symfony. PHPStan 2.4.1, Psalm, PSR-12, синтаксис,
+Composer и lint:container прошли на PHP 8.5.14. Удалённый CI не запускали.

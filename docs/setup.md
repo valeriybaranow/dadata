@@ -86,6 +86,15 @@ docker compose --env-file .env --env-file .env.local up -d --build --wait
 docker compose --env-file .env --env-file .env.local exec php composer install
 ```
 
+## Проверки PHP
+
+В запущенном контейнере выполните ту же команду, что и в GitHub Actions.
+Если инструменты отсутствуют в `vendor/bin/`, сначала выполните `composer install` в контейнере.
+
+```bash
+docker compose --env-file .env --env-file .env.local exec -T php composer lint:php
+```
+
 ## Диагностика
 
 Первая команда показывает загруженные модули PHP. Вторая проверяет,

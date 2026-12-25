@@ -146,3 +146,11 @@ dc exec php php bin/console dbal:run-sql 'SELECT current_database(), current_use
 
 Материалы к занятию — [GitHub Actions](https://docs.github.com/en/actions)
 и [Gitea Actions](https://docs.gitea.com/usage/actions/overview).
+
+## Окружение PHP в CI
+
+Запустите [проверки PHP](setup.md#проверки-php). Почему успешный Tests
+раньше не гарантировал установку пакетов в Lint? Задания запускали Composer
+в разных образах. Lock фиксирует версии пакетов, но не устанавливает расширения.
+Сравните вывод php -m с composer check-platform-reqs. Первая команда показывает
+загруженные модули, вторая сверяет окружение с требованиями пакетов.
